@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-stage text-ink font-body antialiased;
+    background-image: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(255, 122, 69, 0.06), transparent 40%);
+  }
+  ::selection {
+    @apply bg-violet-500/30 text-white;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-violet-400 ring-offset-2 ring-offset-stage;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stage-border rounded-full;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-stage-surface/80 backdrop-blur-xl border border-stage-border rounded-xl2 shadow-panel;
+  }
+
+  /* Signature element: a filmstrip progress rail with sprocket holes,
+     used for generation progress. Directly evokes physical film reels. */
+  .filmstrip-rail {
+    position: relative;
+    height: 10px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #1b1b2c, #14141f);
+    overflow: hidden;
+  }
+  .filmstrip-rail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+    background-position: 0 -1px;
+    opacity: 0.5;
+  }
+  .filmstrip-fill {
+    @apply h-full bg-gradient-to-r from-violet-500 to-reel-500 rounded-full transition-all duration-500 ease-out;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-reel-500 to-reel-600
+      text-white font-medium px-5 py-3 shadow-glow-reel transition-all duration-200
+      hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-stage-raised border border-stage-border
+      text-ink font-medium px-4 py-2.5 transition-all duration-200 hover:bg-stage-border/60 active:scale-[0.98]
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-ink-muted transition-colors duration-150
+      hover:bg-stage-raised hover:text-ink;
+  }
+
+  .chip-select {
+    @apply flex items-center gap-1.5 rounded-lg bg-stage-raised border border-stage-border px-3 py-2 text-sm
+      text-ink-muted hover:text-ink hover:border-violet-500/50 transition-colors cursor-pointer;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-ink-muted hover:text-ink hover:bg-stage-raised
+      transition-colors duration-150;
+  }
+  .sidebar-link.active {
+    @apply bg-stage-raised text-ink;
+  }
+}
